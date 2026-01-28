@@ -1,0 +1,40 @@
+# Build outputs
+bin/
+obj/
+publish/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*.user
+*.suo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# .NET
+*.dll
+*.pdb
+*.exe
+*.cache
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.local
+*.local
+
+# Secrets
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# Claude Code
+.claude/
