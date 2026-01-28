@@ -72,6 +72,17 @@ type BookService =
     interface IRemoteService with
         member this.BasePath = "/books"
 
+type GreetingRequest = { name: string; message: string }
+type GreetingResponse = { greeting: string; messageLength: int }
+
+type GreetingService =
+    {
+        processGreeting: GreetingRequest -> Async<GreetingResponse>
+    }
+
+    interface IRemoteService with
+        member this.BasePath = "/greeting"
+
 /// The Elmish application's update messages.
 type Message =
     | SetPage of Page

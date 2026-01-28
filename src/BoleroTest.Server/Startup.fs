@@ -26,6 +26,7 @@ let main args =
         .AddCookie()
     |> ignore
     builder.Services.AddBoleroRemoting<BookService>() |> ignore
+    builder.Services.AddBoleroRemoting<GreetingService>() |> ignore
     builder.Services.AddBoleroComponents() |> ignore
 #if DEBUG
     builder.Services.AddHotReload(templateDir = __SOURCE_DIRECTORY__ + "/../BoleroTest.Client") |> ignore
