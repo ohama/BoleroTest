@@ -34,10 +34,10 @@ Plans:
   3. Server receives form data via Remote Service
   4. Server processes input (generates greeting from name, calculates message length)
   5. User sees processed results displayed on page (greeting text + message length)
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
-- [ ] 02-01: [To be planned]
+- [ ] 02-01-PLAN.md — Implement GreetingService remote interface and form UI for complete client-server flow
 
 ## Progress
 
