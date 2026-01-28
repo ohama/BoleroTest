@@ -7,8 +7,8 @@
 
 ### Setup
 
-- [ ] **SETUP-01**: Bolero Server-Side 프로젝트 생성 (.NET 10 + F#)
-- [ ] **SETUP-02**: 프로젝트 빌드 및 실행 확인
+- [x] **SETUP-01**: Bolero Server-Side 프로젝트 생성 (.NET 10 + F#)
+- [x] **SETUP-02**: 프로젝트 빌드 및 실행 확인
 
 ### UI
 
@@ -41,8 +41,8 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| SETUP-01 | Phase 1 | Pending |
-| SETUP-02 | Phase 1 | Pending |
+| SETUP-01 | Phase 1 | Complete |
+| SETUP-02 | Phase 1 | Complete |
 | UI-01 | Phase 2 | Pending |
 | UI-02 | Phase 2 | Pending |
 | UI-03 | Phase 2 | Pending |
@@ -58,4 +58,4 @@
 
 ---
 *Requirements defined: 2026-01-28*
-*Last updated: 2026-01-28 after roadmap creation*
+*Last updated: 2026-01-28 after Phase 1 completion*
