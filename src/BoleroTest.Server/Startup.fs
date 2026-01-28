@@ -30,14 +30,13 @@ let main args =
     let app = builder.Build()
 
     app
-        .UseBlazorFrameworkFiles()
-        .UseStaticFiles()
         .UseAuthentication()
         .UseRouting()
         .UseAuthorization()
         .UseAntiforgery()
     |> ignore
 
+    app.MapStaticAssets() |> ignore
     app.MapBoleroRemoting() |> ignore
     app.MapRazorComponents<Index.Page>()
         .AddInteractiveServerRenderMode()
