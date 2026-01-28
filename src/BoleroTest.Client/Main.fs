@@ -285,6 +285,3 @@ type MyApp() =
         let update = update bookService greetingService
         Program.mkProgram (fun _ -> initModel, Cmd.ofMsg GetSignedInAs) update view
         |> Program.withRouter router
-#if DEBUG
-        |> Program.withHotReload
-#endif

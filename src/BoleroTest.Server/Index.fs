@@ -36,7 +36,7 @@ let page = doctypeHtml {
             attr.id "main"
             comp<Client.Main.MyApp> { attr.renderMode RenderMode.InteractiveServer }
         }
-        boleroScript
+        Bolero.Server.Html.boleroScript
     }
 }
 
