@@ -7,7 +7,7 @@ This roadmap delivers a minimal Bolero server-side rendering example demonstrati
 ## Phases
 
 - [x] **Phase 1: Project Setup** - Bootstrap Bolero project and verify build
-- [ ] **Phase 2: Client-Server Flow** - Implement complete form submission and response cycle
+- [x] **Phase 2: Client-Server Flow** - Implement complete form submission and response cycle
 
 ## Phase Details
 
@@ -37,11 +37,11 @@ Plans:
 **Plans**: 1 plan
 
 Plans:
-- [ ] 02-01-PLAN.md — Implement GreetingService remote interface and form UI for complete client-server flow
+- [x] 02-01-PLAN.md — Implement GreetingService remote interface and form UI for complete client-server flow
 
 ## Progress
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Project Setup | 1/1 | Complete | 2026-01-28 |
-| 2. Client-Server Flow | 0/0 | Not started | - |
+| 2. Client-Server Flow | 1/1 | Complete | 2026-01-28 |

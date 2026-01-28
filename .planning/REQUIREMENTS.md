@@ -12,16 +12,16 @@
 
 ### UI
 
-- [ ] **UI-01**: 이름 입력 필드 (텍스트)
-- [ ] **UI-02**: 메시지 입력 필드 (텍스트)
-- [ ] **UI-03**: 제출 버튼
-- [ ] **UI-04**: 서버 응답 결과 표시 영역
+- [x] **UI-01**: 이름 입력 필드 (텍스트)
+- [x] **UI-02**: 메시지 입력 필드 (텍스트)
+- [x] **UI-03**: 제출 버튼
+- [x] **UI-04**: 서버 응답 결과 표시 영역
 
 ### Server
 
-- [ ] **SRV-01**: Remote Service로 폼 데이터 수신
-- [ ] **SRV-02**: 입력값 가공 (인사말 생성 + 메시지 길이 계산)
-- [ ] **SRV-03**: 가공된 결과 반환
+- [x] **SRV-01**: Remote Service로 폼 데이터 수신
+- [x] **SRV-02**: 입력값 가공 (인사말 생성 + 메시지 길이 계산)
+- [x] **SRV-03**: 가공된 결과 반환
 
 ## v2 Requirements
 
@@ -43,13 +43,13 @@
 |-------------|-------|--------|
 | SETUP-01 | Phase 1 | Complete |
 | SETUP-02 | Phase 1 | Complete |
-| UI-01 | Phase 2 | Pending |
-| UI-02 | Phase 2 | Pending |
-| UI-03 | Phase 2 | Pending |
-| UI-04 | Phase 2 | Pending |
-| SRV-01 | Phase 2 | Pending |
-| SRV-02 | Phase 2 | Pending |
-| SRV-03 | Phase 2 | Pending |
+| UI-01 | Phase 2 | Complete |
+| UI-02 | Phase 2 | Complete |
+| UI-03 | Phase 2 | Complete |
+| UI-04 | Phase 2 | Complete |
+| SRV-01 | Phase 2 | Complete |
+| SRV-02 | Phase 2 | Complete |
+| SRV-03 | Phase 2 | Complete |
 
 **Coverage:**
 - v1 requirements: 9 total
@@ -58,4 +58,4 @@
 
 ---
 *Requirements defined: 2026-01-28*
-*Last updated: 2026-01-28 after Phase 1 completion*
+*Last updated: 2026-01-28 after Phase 2 completion*
