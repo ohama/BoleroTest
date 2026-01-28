@@ -19,10 +19,10 @@ This roadmap delivers a minimal Bolero server-side rendering example demonstrati
   1. Bolero server-side project exists with correct .NET 8 + F# configuration
   2. Project builds without errors
   3. Project runs and serves a basic page on localhost
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
-- [ ] 01-01: [To be planned]
+- [ ] 01-01-PLAN.md — Bootstrap Bolero server-side project and verify build/run
 
 ### Phase 2: Client-Server Flow
 **Goal**: Complete demonstration of client input → server processing → client response
@@ -43,5 +43,5 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Project Setup | 0/0 | Not started | - |
+| 1. Project Setup | 0/1 | Planned | - |
 | 2. Client-Server Flow | 0/0 | Not started | - |
