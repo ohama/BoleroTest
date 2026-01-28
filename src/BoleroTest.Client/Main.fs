@@ -13,6 +13,18 @@ type Page =
     | [<EndPoint "/">] Home
     | [<EndPoint "/counter">] Counter
     | [<EndPoint "/data">] Data
+    | [<EndPoint "/greeting">] Greeting
+
+type Book =
+    {
+        title: string
+        author: string
+        publishDate: DateTime
+        isbn: string
+    }
+
+type GreetingRequest = { name: string; message: string }
+type GreetingResponse = { greeting: string; messageLength: int }
 
 /// The Elmish application's model.
 type Model =
@@ -25,14 +37,9 @@ type Model =
         password: string
         signedInAs: option<string>
         signInFailed: bool
-    }
-
-and Book =
-    {
-        title: string
-        author: string
-        publishDate: DateTime
-        isbn: string
+        greetingName: string
+        greetingMessage: string
+        greetingResult: GreetingResponse option
     }
 
 let initModel =
@@ -45,6 +52,9 @@ let initModel =
         password = ""
         signedInAs = None
         signInFailed = false
+        greetingName = ""
+        greetingMessage = ""
+        greetingResult = None
     }
 
 /// Remote service definition.
@@ -72,9 +82,6 @@ type BookService =
     interface IRemoteService with
         member this.BasePath = "/books"
 
-type GreetingRequest = { name: string; message: string }
-type GreetingResponse = { greeting: string; messageLength: int }
-
 type GreetingService =
     {
         processGreeting: GreetingRequest -> Async<GreetingResponse>
@@ -100,10 +107,14 @@ type Message =
     | RecvSignIn of option<string>
     | SendSignOut
     | RecvSignOut
+    | SetGreetingName of string
+    | SetGreetingMessage of string
+    | SubmitGreeting
+    | RecvGreeting of GreetingResponse
     | Error of exn
     | ClearError
 
-let update remote message model =
+let update bookService greetingService message model =
     let onSignIn = function
         | Some _ -> Cmd.batch [ Cmd.ofMsg GetBooks; Cmd.ofMsg ClearLoginForm ]
         | None -> Cmd.none
@@ -119,7 +130,7 @@ let update remote message model =
         { model with counter = value }, Cmd.none
 
     | GetBooks ->
-        let cmd = Cmd.OfAsync.either remote.getBooks () GotBooks Error
+        let cmd = Cmd.OfAsync.either bookService.getBooks () GotBooks Error
         { model with books = None }, cmd
     | GotBooks books ->
         { model with books = Some books }, Cmd.none
@@ -133,17 +144,27 @@ let update remote message model =
             username = ""
             password = "" }, Cmd.none
     | GetSignedInAs ->
-        model, Cmd.OfAuthorized.either remote.getUsername () RecvSignedInAs Error
+        model, Cmd.OfAuthorized.either bookService.getUsername () RecvSignedInAs Error
     | RecvSignedInAs username ->
         { model with signedInAs = username }, onSignIn username
     | SendSignIn ->
-        model, Cmd.OfAsync.either remote.signIn (model.username, model.password) RecvSignIn Error
+        model, Cmd.OfAsync.either bookService.signIn (model.username, model.password) RecvSignIn Error
     | RecvSignIn username ->
         { model with signedInAs = username; signInFailed = Option.isNone username }, onSignIn username
     | SendSignOut ->
-        model, Cmd.OfAsync.either remote.signOut () (fun () -> RecvSignOut) Error
+        model, Cmd.OfAsync.either bookService.signOut () (fun () -> RecvSignOut) Error
     | RecvSignOut ->
         { model with signedInAs = None; signInFailed = false }, Cmd.none
+
+    | SetGreetingName s ->
+        { model with greetingName = s }, Cmd.none
+    | SetGreetingMessage s ->
+        { model with greetingMessage = s }, Cmd.none
+    | SubmitGreeting ->
+        let req = { name = model.greetingName; message = model.greetingMessage }
+        model, Cmd.OfAsync.either greetingService.processGreeting req RecvGreeting Error
+    | RecvGreeting resp ->
+        { model with greetingResult = Some resp }, Cmd.none
 
     | Error RemoteUnauthorizedException ->
         { model with error = Some "You have been logged out."; signedInAs = None }, Cmd.none
@@ -201,6 +222,22 @@ let signInPage model dispatch =
         )
         .Elt()
 
+let greetingPage model dispatch =
+    Main.GreetingForm()
+        .Name(model.greetingName, fun s -> dispatch (SetGreetingName s))
+        .Message(model.greetingMessage, fun s -> dispatch (SetGreetingMessage s))
+        .Submit(fun _ -> dispatch SubmitGreeting)
+        .Result(
+            cond model.greetingResult <| function
+            | None -> empty()
+            | Some r ->
+                Main.GreetingResult()
+                    .Greeting(r.greeting)
+                    .Length(string r.messageLength)
+                    .Elt()
+        )
+        .Elt()
+
 let menuItem (model: Model) (page: Page) (text: string) =
     Main.MenuItem()
         .Active(if model.page = page then "is-active" else "")
@@ -214,6 +251,7 @@ let view model dispatch =
             menuItem model Home "Home"
             menuItem model Counter "Counter"
             menuItem model Data "Download data"
+            menuItem model Greeting "Greeting"
         })
         .Body(
             cond model.page <| function
@@ -223,6 +261,7 @@ let view model dispatch =
                 cond model.signedInAs <| function
                 | Some username -> dataPage model username dispatch
                 | None -> signInPage model dispatch
+            | Greeting -> greetingPage model dispatch
         )
         .Error(
             cond model.error <| function
@@ -242,7 +281,8 @@ type MyApp() =
 
     override this.Program =
         let bookService = this.Remote<BookService>()
-        let update = update bookService
+        let greetingService = this.Remote<GreetingService>()
+        let update = update bookService greetingService
         Program.mkProgram (fun _ -> initModel, Cmd.ofMsg GetSignedInAs) update view
         |> Program.withRouter router
 #if DEBUG
