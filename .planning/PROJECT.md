@@ -33,11 +33,11 @@ Bolero를 사용한 서버 사이드 렌더링 예제 애플리케이션. WASM �
 - Bolero: F#으로 웹 UI를 만드는 프레임워크 (Blazor 기반)
 - MVU (Model-View-Update) 패턴 사용
 - Server-Side 모드: 모든 로직이 서버에서 실행되고 SignalR로 UI 업데이트
-- .NET 8 기반
+- .NET 10 기반
 
 ## Constraints
 
-- **Tech stack**: Bolero + F# + .NET 8 — 사용자 요청
+- **Tech stack**: Bolero + F# + .NET 10 — 사용자 요청
 - **No WASM**: 서버 사이드 렌더링만 — 명시적 요청
 - **Scope**: 최소한의 예제 — 학습 목적
 

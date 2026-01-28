@@ -7,7 +7,7 @@
 
 ### Setup
 
-- [ ] **SETUP-01**: Bolero Server-Side 프로젝트 생성 (.NET 8 + F#)
+- [ ] **SETUP-01**: Bolero Server-Side 프로젝트 생성 (.NET 10 + F#)
 - [ ] **SETUP-02**: 프로젝트 빌드 및 실행 확인
 
 ### UI
